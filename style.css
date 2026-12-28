@@ -1,0 +1,58 @@
+@font-face{font-family:Inter;src:url(font.woff2);font-display:swap}
+*{box-sizing:border-box}
+:root{--mint:#83efb8;--bg:#0b0f13;--dim:#b3bfc4;--line:#ffffff1a;color-scheme:dark;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:#f9fcff;font:16px/1.65 Inter,system-ui,sans-serif}
+a{text-decoration:none;color:inherit}
+a:hover,details a{color:var(--mint)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+header{background:#0b1014;border-bottom:1px solid var(--line)}
+nav,.wrap{width:min(1080px,90%);margin:auto}
+nav,nav div,.brand,.git,footer{display:flex;align-items:center}
+nav{height:76px;justify-content:space-between;font-size:14px;font-weight:550}
+.brand{font-size:21px;font-weight:760;letter-spacing:-.8px;gap:8px}
+.brand img{width:32px;height:36px;object-fit:contain}
+.links{gap:36px;color:#c3ced2}
+.git{padding:6px 15px;gap:10px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff06}
+.git span{font-size:18px}
+.hero{text-align:center;position:relative;isolation:isolate;padding-top:clamp(54px,6vw,102px)}
+#sky{position:absolute;inset:0 0 auto;width:100%;height:clamp(600px,59vw,910px);background:linear-gradient(#0b1014,#154742 58%,var(--bg));z-index:-1;image-rendering:pixelated}
+.status,.label{font-size:12px;letter-spacing:1.55px;font-weight:650;text-transform:uppercase;color:var(--mint)}
+.status{display:inline-flex;align-items:center;gap:11px;letter-spacing:.6px;text-transform:none;font-size:13px}
+.status i{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 15px #70ffaf99}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(48px,7vw,100px);line-height:1.08;letter-spacing:-.066em;font-weight:800;margin:18px 0}
+em{font-style:normal;color:var(--mint)}
+.intro p{max-width:min(90%,620px);font-size:clamp(16px,1.42vw,20px);line-height:1.55;margin:auto;text-wrap:balance;color:#d1dddf;text-shadow:0 1px 5px #071a1a}
+#preview{width:min(1000px,89%);margin:34px auto 0}
+.tabs{display:inline-flex;gap:4px;background:#0b1417e8;border:1px solid #ffffff26;border-radius:14px;padding:5px;margin-bottom:24px}
+button{color:#d8e1e3;background:none;font:600 14px Inter,sans-serif;border:none;border-radius:9px;padding:11px 22px;cursor:pointer}
+button:hover{background:#ffffff13}
+button[aria-pressed=true]{color:#102a20;background:var(--mint)}
+#zoom{display:block;cursor:zoom-in;border-radius:2vw;box-shadow:0 28px 75px #0008,0 0 0 1px #ffffff38;background:#101113}
+#shot{display:block;width:100%;height:auto;border-radius:min(2vw,20px)}
+figcaption{font-size:14px;color:var(--dim);margin-top:22px}
+.features,.account,footer{border-bottom:1px solid var(--line);display:grid;gap:5%;padding:80px 0}
+.features{grid-template-columns:repeat(3,1fr)}
+svg{stroke:var(--mint);stroke-width:1.65;fill:none;stroke-linejoin:round;stroke-linecap:round;width:30px;margin-bottom:12px}
+h2{font-size:clamp(30px,3vw,44px);line-height:1.17;letter-spacing:-.055em;margin:12px 0 30px}
+article h2{font-size:23px;margin:0 0 12px;letter-spacing:-.035em}
+.wrap p{color:var(--dim)}
+.account{grid-template-columns:2fr 3fr}
+.account p+p{margin-top:18px}
+#faq{padding:76px 0}
+details{border-top:1px solid var(--line);padding:19px 0}
+summary{cursor:pointer;list-style:none;font-size:18px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::after{content:'+';color:var(--mint);font-size:23px}
+details[open] summary::after{content:'−'}
+details p{max-width:760px;padding:10px 0}
+footer.wrap{border-top:1px solid var(--line);border-bottom:0;padding:40px 0;grid-template-columns:auto 1fr auto;font-size:13px}
+footer p{font-size:11px;letter-spacing:.6px}
+@media(max-width:735px){
+nav{height:66px}.links{gap:16px}.links a:first-child{display:none}.brand{font-size:18px;gap:4px}.brand img{width:25px;height:28px}.git{padding:4px 8px;gap:4px;font-size:12px}
+.features,.account,footer.wrap{grid-template-columns:1fr;gap:28px;padding:46px 0}.account h2{margin-bottom:0}
+h1{font-size:clamp(48px,12vw,76px);max-width:9em;margin:16px auto}
+#preview{width:94%}button{padding:10px 15px;font-size:13px}
+.intro p{max-width:88%}figcaption{font-size:13px}#faq{padding:46px 0}
+#sky{height:540px}
+}
+@media(max-width:390px){.links{gap:10px;font-size:12px}.git span{display:none}button{padding-inline:11px}}
