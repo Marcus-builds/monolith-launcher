@@ -1,51 +1,209 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monolith Launcher — Minecraft: Java Edition on Windows</title>
-<meta name="description" content="Explore Monolith Launcher, an independent Windows launcher for Minecraft: Java Edition. Manage instances, mods, servers, skins and capes. Currently in development.">
-<meta name="theme-color" content="#0b1014">
-<link rel="icon" href="monolith.png">
-<link rel="stylesheet" href="style.css">
-<script defer src="site.js"></script>
-</head>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolith — Minecraft launcher &amp; client for Windows</title>
+<meta name="description" content="Tour Monolith Launcher for Minecraft Java Edition. Explore instances and capes, try the client HUD, and learn how to sign in on Windows.">
+<meta name="theme-color" content="#101113"><link rel="icon" href="monolith.png"><link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Inter;src:url(font.woff2);font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px;color-scheme:dark;--g:#73e5a5;--line:#ffffff18;--bg:#101113}
+body{margin:0;background:var(--bg);color:#f6f7fa;font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{color:var(--g)}button,.button{font:inherit;font-weight:650;font-size:15px;cursor:pointer;background:#232629;border:1px solid var(--line);border-radius:11px;color:inherit;padding:12px 21px;transition:background .16s,transform .16s}
+button:hover,.dark:hover{background:#32383a}button:active,.button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--g);outline-offset:4px}
+.wrap{width:min(1140px,90%);margin:auto}header{position:sticky;top:0;background:#101113ed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px);z-index:5}
+nav,.brand,#links,.actions,.button,.controls,figcaption,.sample,.profile,footer .wrap{display:flex;align-items:center}
+nav{height:72px;justify-content:space-between}.brand{font-size:22px;font-weight:850;letter-spacing:-1px;gap:6px}.brand img{width:37px}
+#links{gap:34px;color:#c2c6cd;font-size:14px;font-weight:600}#links .active,em,.label,aside a,details a{color:var(--g)}
+#menu{display:none}.button{background:var(--g);color:#0a2014;justify-content:center;gap:14px}.button:hover{background:#9df2c1;color:#0a2014}.button.small{font-size:14px;padding:8px 16px}
+.dark{color:white;background:#171c1ee8}.dark:hover{color:white}
+.hero{position:relative;text-align:center;isolation:isolate;padding:88px 16px 140px;background:#102123}
+canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.hero:after{content:"";background:linear-gradient(180deg,#0b13192b,transparent 65%,var(--bg)),radial-gradient(ellipse at center,#06111491,transparent 65%)}
+.eyebrow,.label{font-size:12px;font-weight:730;text-transform:uppercase;letter-spacing:1.9px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#c6ffdb}
+i{background:var(--g);width:7px;height:7px;box-shadow:0 0 14px var(--g);border-radius:50%}
+h1,h2,h3,p,figure{margin:0}h1,h2{font-weight:850;letter-spacing:-.064em;line-height:1.04;text-wrap:balance}em{font-style:normal}
+h1{font-size:clamp(54px,7vw,100px);margin:18px 0 20px}
+p{color:#adb3bd;text-wrap:pretty}.intro p{max-width:575px;margin:auto;font-size:clamp(16px,1.42vw,20px);color:#dae4e5;line-height:1.5}
+.actions{justify-content:center;gap:12px;margin:30px 0 14px}small{display:block;color:#aab3bc;font-size:13px}.intro small{color:#c1d3d2}
+.tour{max-width:1000px;position:relative;margin-top:-79px;text-align:center;scroll-margin-top:16px}
+.controls{width:fit-content;margin:0 auto 20px;padding:5px;border:1px solid var(--line);border-radius:14px;background:#121518;gap:3px}
+.controls button{border:none;background:none;padding:9px 22px;color:#bbc1c9}.controls button:hover{color:white}
+button[aria-pressed=true]{color:var(--g);background:#20332a}
+#zoom{width:100%;display:block;padding:7px;background:linear-gradient(145deg,#465c55,#222428 40%);border-radius:22px;position:relative;box-shadow:0 32px 88px #0005}
+#shot{display:block;width:100%;height:auto;border-radius:15px}
+#zoom span,dialog button,#align{position:absolute;right:16px;bottom:16px;background:#101113ec;border-radius:9px;padding:4px 13px;font-size:22px}
+figcaption{justify-content:space-between;margin:23px auto 0;gap:15px;position:relative}figcaption p{font-size:14px;margin-top:3px}figcaption button{padding:9px 15px;font-size:19px}
+.split{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:7%}
+#client{padding-block:125px}h2{font-size:clamp(39px,4.2vw,62px);margin:15px 0 23px}.hint{margin:24px 0 13px;font-size:14px}
+kbd{padding:3px 6px;border-radius:4px;background:#272a2e;color:white}
+#widgets{display:flex;flex-wrap:wrap;gap:8px}#widgets button{font-size:14px;padding:8px 14px}#widgets button:before{content:"+ ";color:#adb3bd}#widgets button[aria-pressed=true]:before{content:"✓ ";color:inherit}
+.scene,aside{border-radius:24px;border:1px solid var(--line);background:#1b1d20;overflow:hidden}
+.scene{position:relative;isolation:isolate;min-height:370px}
+#hud{position:absolute;top:17px;left:17px;display:grid;justify-items:start;gap:5px}#hud.right{right:17px;left:auto;justify-items:end}
+#hud span{background:#101113dc;font:600 14px monospace;padding:6px 12px;border-radius:5px;border-left:3px solid var(--g)}
+.cross{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);font:26px monospace}#align{font-size:13px;padding:8px 14px}
+#accounts{background:radial-gradient(ellipse at 75% 55%,#1a362e,transparent 54%),#131719;border-block:1px solid var(--line);padding:94px 0}
+ol{list-style:none;padding:0;margin:30px 0 0;counter-reset:steps}li{position:relative;padding-left:52px;margin-top:22px}li:before{counter-increment:steps;content:counter(steps);position:absolute;left:0;top:2px;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#233a30;color:var(--g);font-weight:750}
+li p,aside p,details p{font-size:15px;line-height:1.65}li p{margin-top:4px}li strong{font-weight:570;color:#e3e7ec}
+aside{padding:clamp(20px,3vw,40px);box-shadow:0 25px 65px #0003}aside p{margin:12px 0 18px}aside a{font-size:14px;font-weight:650}
+.sample,.profile{gap:13px}.sample img{width:40px}.profile{margin:24px 0 28px;background:#111416;border:1px solid var(--line);border-radius:14px;padding:18px}
+.avatar{width:42px;height:42px;background:linear-gradient(#454951 25%,transparent 25%),linear-gradient(90deg,transparent 20%,#19322a 20% 35%,transparent 35% 65%,#19322a 65% 80%,transparent 80%) center/100% 17% no-repeat,var(--g);border-radius:6px}
+.profile span{margin-left:auto;color:var(--g);font-size:13px}
+.faq{padding-block:98px;max-width:850px}
+details{border-bottom:1px solid var(--line)}summary{display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;cursor:pointer;font-weight:650;font-size:18px;padding:22px 0}summary::-webkit-details-marker{display:none}summary:after{content:"+";font:24px monospace;color:var(--g)}details[open] summary:after{content:"−"}details p{padding:0 26px 26px 0}
+footer{padding:36px 0;border-top:1px solid var(--line)}footer .wrap{gap:24px;font-size:14px}footer .brand{margin-right:auto}footer p.wrap{font-size:10px;letter-spacing:.5px;margin-top:20px}
+dialog{background:#101113;border:1px solid var(--line);padding:5px;border-radius:16px;max-width:97vw}dialog img{max-width:94vw;max-height:85vh;display:block;border-radius:12px}dialog::backdrop{background:#040608ed}dialog button{top:12px;bottom:auto;border:1px solid #fff4}
+@media(max-width:800px){nav{height:62px}.brand{font-size:19px}#menu{display:block;margin-left:10px;padding:6px 11px}.small{margin-left:auto}#links{display:none}#links.open{display:grid;gap:0;position:absolute;top:62px;left:0;width:100%;padding:10px 6%;background:#151719}#links a{padding:12px}.split{grid-template-columns:1fr;gap:34px}#client,#accounts,.faq{padding-block:65px}.scene{min-height:305px}.hero{padding-top:62px}.controls button{font-size:14px;padding:8px 14px}.tour{width:94%}#zoom{border-radius:14px;padding:4px}#shot{border-radius:10px}#zoom span{bottom:8px;right:8px;font-size:17px;padding:3px 8px}figcaption button{padding:6px 10px}figcaption p{font-size:13px}.actions{gap:8px}.actions a{padding:12px;font-size:14px;gap:6px}.profile{padding:12px;gap:9px}.profile small{font-size:11px}.profile span{font-size:11px}.avatar{width:32px;height:32px}footer .wrap{flex-wrap:wrap;gap:12px}.intro p{max-width:460px}}
+@media(max-width:400px){h1{font-size:49px}.actions a{font-size:13px;padding:11px 9px}.button.small{padding:7px 10px;font-size:13px}.profile{flex-wrap:wrap}.profile span{margin:0}.controls button{padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}</style></head>
 <body id="top">
-<header><nav><a class="brand" href="#top"><img src="monolith.png" alt="">Monolith</a>
-<div class="links"><a href="#preview">Preview</a><a href="#accounts">Sign-in</a><a href="#faq">FAQ</a></div>
-<a class="git" href="https://github.com/Marcus-builds/monolith-launcher">GitHub <span>↗</span></a></nav></header>
+<header><nav class="wrap"><a class="brand" href="#top"><img src="monolith.png" alt="">Monolith</a>
+<div id="links"><a href="#preview">Launcher</a><a href="#client">Client</a><a href="#accounts">Sign-in</a><a href="#faq">FAQ</a></div>
+<a class="button small" href="https://github.com/Marcus-builds/monolith-launcher/releases">Releases ↗</a><button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button></nav></header>
 <main>
-<section class="hero">
-<canvas id="sky" aria-hidden="true"></canvas>
-<div class="intro">
-<div class="status"><i></i> In development <b>·</b> Windows 10 &amp; 11</div>
+<section class="hero"><canvas id="sky" aria-hidden="true"></canvas>
+<div class="intro"><span class="eyebrow"><i></i> Windows preview</span>
 <h1>Monolith <em>Launcher</em></h1>
-<p>Keep your modpacks separate, your favorite servers close, and your next Minecraft: Java Edition session one click away.</p>
-</div>
-<div id="preview">
-<div class="tabs" aria-label="Launcher screenshots" role="group">
-<button aria-pressed="true" data-page="home">Home</button>
-<button aria-pressed="false" data-page="instances">Instances</button>
-<button aria-pressed="false" data-page="capes">Capes</button>
-</div>
-<figure><a id="zoom" href="home.jpg" target="_blank" rel="noopener" title="Open full-size screenshot"><img id="shot" width="1264" height="780" src="home.jpg" alt="Monolith Home showing Quick Play and installed instances"></a>
-<figcaption aria-live="polite">Switch instances or join a pinned server from Home.</figcaption></figure>
-</div>
+<p>Keep your worlds separate, your servers close, and your favorite Minecraft setup ready to play.</p>
+<div class="actions"><a class="button" href="#preview">Explore the launcher <span>↓</span></a><a class="button dark" href="#client">Try the HUD</a></div>
+<small>Minecraft Java Edition &nbsp; · &nbsp; Windows 10 &amp; 11</small></div>
 </section>
-<section class="features wrap" aria-label="Launcher features">
-<article><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h2>Separate instances</h2><p>Keep a vanilla world beside a Fabric or Forge setup. Each instance has its own game folder, mods and settings.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></svg><h2>Quick Play</h2><p>Pair a server with the instance it needs. Pin it to Home to start the right version when you join.</p></article>
-<article><svg viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6z"/></svg><h2>Skin studio</h2><p>Edit skins and rotate the 3D preview. Try cape and elytra designs without changing your in-game cosmetics.</p></article>
+<section class="wrap tour" id="preview" aria-label="Launcher tour">
+<div class="controls" role="group" aria-label="Choose a launcher screenshot">
+<button aria-pressed="true" data-page="home">Home</button><button aria-pressed="false" data-page="instances">Instances</button><button aria-pressed="false" data-page="capes">Capes</button></div>
+<figure><button id="zoom" aria-label="Enlarge screenshot"><img id="shot" width="1264" height="780" src="home.jpg" alt="Monolith Home with Quick Play and installed instances"><span>⤢</span></button>
+<figcaption><button id="prev" aria-label="Previous screenshot">←</button><div aria-live="polite"><strong id="feature">Quick Play</strong><p id="caption">Pin a server to Home and join with the right instance in one click.</p></div><button id="next" aria-label="Next screenshot">→</button></figcaption></figure>
 </section>
-<section class="wrap account" id="accounts"><div><div class="label">Account access</div><h2>How sign-in works</h2></div>
-<div><p>Monolith is an independent desktop launcher for players who own Minecraft: Java Edition. Direct sign-in is in development and requires Minecraft Services approval.</p>
-<p>The launcher opens Microsoft sign-in in your browser using OAuth with PKCE. It requests Xbox and Minecraft Services access to authenticate you, retrieve your Java profile and launch the game. Skin changes require your confirmation.</p>
-<p>Monolith never asks for your Microsoft password. Windows Data Protection protects saved sign-in tokens on your PC. You can remove a saved account in the launcher. If you choose Prism Launcher, Prism handles sign-in separately.</p></div></section>
-<section id="faq" class="wrap"><div class="label">FAQ</div><h2>Common questions</h2>
-<details open><summary>Can I download Monolith yet?</summary><p>Monolith is in development. There is no public installer yet. The images above show the Windows development build with sample instances.</p></details>
-<details><summary>Do I need a Minecraft account?</summary><p>Yes. Playing requires a Microsoft account with a valid Minecraft: Java Edition license. Monolith does not include Minecraft or provide a game license.</p></details>
-<details><summary>Can I equip every cape in the gallery?</summary><p>The gallery is a local preview. Only capes granted to your Minecraft account can be worn in game.</p></details>
-<details><summary>Who maintains Monolith?</summary><p>Monolith is an independent project by <a href="https://github.com/Marcus-builds">Marcus-builds</a>. Visit the <a href="https://github.com/Marcus-builds/monolith-launcher/issues">project’s issue tracker</a> for questions. Keep login codes and personal information out of public reports.</p></details>
-</section></main>
-<footer class="wrap"><a href="#top" class="brand"><img src="monolith.png" alt="">Monolith</a><p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages privacy ↗</a></footer>
-</body></html>
+<section id="client" class="wrap split">
+<div><div class="label">Monolith Client &nbsp; / &nbsp; 26.2</div>
+<h2>Keep the view.<br><em>Pick the details.</em></h2>
+<p>Choose Monolith under Client / mod loader when you create an instance. Press <kbd>Right Shift</kbd> in game to choose and move your HUD.</p>
+<p class="hint">Try a few widgets here. This demo uses sample values.</p>
+<div id="widgets" role="group" aria-label="Preview HUD widgets"></div></div>
+<div class="scene"><canvas id="valley" aria-hidden="true"></canvas><div id="hud" aria-live="polite"></div><span class="cross" aria-hidden="true">+</span><button id="align">Move HUD →</button></div>
+</section>
+<section id="accounts"><div class="wrap split">
+<div><div class="label">Account setup</div><h2>Sign in once.<br><em>Pick your world.</em></h2>
+<p>Use the Microsoft account you play Minecraft Java Edition with. Start in the Windows launcher. This page only shows the steps.</p>
+<ol><li><b>Open the account menu</b><p>In the bottom left of Monolith, choose <strong>Sign in with Microsoft</strong>.</p></li>
+<li><b>Continue in your browser</b><p>Choose your account on Microsoft’s site and review the permissions. Your password stays with Microsoft.</p></li>
+<li><b>Return to Monolith</b><p>Check that your Java profile appears, choose an instance and press <strong>Play</strong>.</p></li></ol></div>
+<aside><div class="sample"><img src="monolith.png" alt=""><div><strong>Monolith Launcher</strong><small>Windows app · Example</small></div></div>
+<div class="profile"><div class="avatar" aria-hidden="true"></div><div><strong>Player</strong><small>Minecraft Java Edition</small></div><span>✓ Signed in</span></div>
+<h3>What does Monolith access?</h3>
+<p>Monolith uses Xbox and Minecraft services to verify access, load your Java profile and launch the game. You confirm skin changes in the app.</p>
+<p>Windows protects saved sign-in tokens on this PC. Remove a saved account from the launcher’s account menu. If you use Prism, manage sign-in there.</p>
+<a href="#help">Having trouble signing in? ↓</a></aside>
+</div></section>
+<section class="wrap faq" id="faq"><div class="label">Support</div><h2>Common questions</h2>
+<details><summary>Where can I get Monolith?</summary><p>The Windows build is in development. There’s no public installer yet. Check <a href="https://github.com/Marcus-builds/monolith-launcher/releases">GitHub Releases ↗</a> for public builds.</p></details>
+<details id="help"><summary>Why can’t I sign in?</summary><p>Check that the Microsoft account you selected has Java Edition access and a Minecraft profile. If the browser reports an app access error, send the error text to the <a href="https://github.com/Marcus-builds/monolith-launcher/issues">issue tracker</a>. Keep login codes, tokens and personal details private.</p></details>
+<details><summary>Do I have to use Monolith Client?</summary><p>No. Choose Vanilla, Fabric or Forge when creating an instance. The optional Monolith Client uses Fabric on Minecraft 26.2 and adds its own menus and HUD.</p></details>
+<details><summary>Can I wear every cape in the gallery?</summary><p>You can preview cape and elytra designs locally. To wear a cape in game, it must belong to your Minecraft account.</p></details>
+<details><summary>Does Monolith include Minecraft?</summary><p>You need your own Java Edition access. Monolith is an independent launcher by <a href="https://github.com/Marcus-builds">Marcus-builds</a>.</p></details></section>
+</main><footer><div class="wrap"><a class="brand" href="#top"><img src="monolith.png" alt="">Monolith</a><a href="https://github.com/Marcus-builds/monolith-launcher">GitHub ↗</a><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Pages privacy ↗</a></div>
+<p class="wrap">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</p></footer>
+<dialog><button aria-label="Close preview">×</button><img alt=""></dialog>
+<script>const $=s=>document.querySelector(s)
+const menu=$('#menu'),links=$('#links')
+function toggle(open){menu.setAttribute('aria-expanded',open);links.classList.toggle('open',open)}
+menu.onclick=()=>toggle(!links.classList.contains('open'))
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>toggle(false))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}})
+function highlight(){
+ const active=[...links.children].filter(a=>$(a.hash).getBoundingClientRect().top<=145).pop()
+ for(const a of links.children)a.classList.toggle('active',a===active)
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+function help(){if(location.hash==='#help')$('#help').open=true}
+addEventListener('hashchange',help);help();$('aside a').onclick=()=>$('#help').open=true
+const views=[
+ ['Quick Play','Pin a server to Home and join with the right instance in one click.','Monolith Home with Quick Play and installed instances'],
+ ['Separate instances','Pick a version and loader for each setup. Keep your mods and saves together.','Minecraft version cards with Fabric selected'],
+ ['Cape gallery','Preview capes and elytra on a 3D character before switching looks.','A Minecon cape in the launcher’s 3D preview']
+]
+let current=0
+const buttons=[...document.querySelectorAll('[data-page]')],shot=$('#shot'),dialog=$('dialog')
+function show(index){
+ current=(index+views.length)%views.length
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ const [title,caption,alt]=views[current]
+ shot.src=buttons[current].dataset.page+'.jpg';shot.alt=alt
+ $('#feature').textContent=title;$('#caption').textContent=caption
+ $('dialog img').src=shot.src;$('dialog img').alt=alt
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+$('#prev').onclick=()=>show(current-1);$('#next').onclick=()=>show(current+1)
+$('#zoom').onclick=()=>{show(current);dialog.showModal()}
+dialog.onclick=e=>{if(e.target!==$('dialog img'))dialog.close()}
+document.addEventListener('keydown',e=>{
+ if(!dialog.open&&!$('#preview').contains(document.activeElement))return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
+})
+const widgets=[['Frame rate','144 FPS'],['Ping','24 ms'],['Coordinates','X 128  Y 72  Z -36'],['Direction','North'],['Armor','Armor 16 / 20'],['Level','Level 32']]
+const hud=$('#hud')
+function render(){
+ hud.replaceChildren()
+ for(const b of $('#widgets').children)if(b.getAttribute('aria-pressed')==='true'){
+ const row=document.createElement('span');row.textContent=b.dataset.value;hud.append(row)
+ }
+}
+widgets.forEach(([name,value],i)=>{
+ const b=document.createElement('button');b.textContent=name;b.dataset.value=value;b.setAttribute('aria-pressed',i<3)
+ b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');render()}
+ $('#widgets').append(b)
+})
+render()
+$('#align').onclick=e=>e.currentTarget.textContent=hud.classList.toggle('right')?'← Move HUD':'Move HUD →'
+// Low-resolution skyline with stepped ridges and block-built spruces.
+function paint(c){
+ const g=c.getContext('2d'),wide=c.id==='sky',w=c.width=Math.round(c.clientWidth/3),h=c.height=Math.round(c.clientHeight/3)
+ let seed=327
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647)
+ function rect(color,x,y,a,b){g.fillStyle=color;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
+ const sky=g.createLinearGradient(0,0,0,h)
+ sky.addColorStop(0,'#0c141f');sky.addColorStop(.4,'#164141');sky.addColorStop(.75,'#68bd92');sky.addColorStop(1,'#243e39')
+ rect(sky,0,0,w,h)
+ for(let x=0;x<w;x++){
+  const y=h*(.18+.055*Math.sin(x/27)+.05*Math.cos(x/16))
+  const light=g.createLinearGradient(0,0,0,y+25)
+  light.addColorStop(0,'#50ffa100');light.addColorStop(.72,'#63ffbb28');light.addColorStop(1,'#50ffa100')
+  rect(light,x,0,1,y+25)
+ }
+ for(let i=0;i<w*.56;i++)rect('rgba(223,255,245,'+rand()*.78+')',rand()*w,rand()*h*.58,1,1)
+ const mx=w*.83,my=h*(wide?.24:.28),r=Math.max(4,Math.min(w,h)*.044)
+ const glow=g.createRadialGradient(mx,my,0,mx,my,r*6)
+ glow.addColorStop(0,'#ccffcf80');glow.addColorStop(1,'#98ffba00')
+ rect(glow,0,0,w,h);rect('#d7ffdf',mx-r,my-r,r*2,r*2);rect('#bbf3ce',mx,my-2,r*.7,r*.65)
+ for(let i=0;i<16;i++){
+  const x=rand()*w,y=h*(.23+rand()*.35)
+  rect('#c4ffe214',x,y,10+rand()*43,2);rect('#c4ffe211',x+8,y-2,14,2)
+ }
+ const colors=['#295458','#193d3e','#102e30','#0a2123','#091619']
+ colors.forEach((color,j)=>{
+  let floor=h*.6
+  for(let x=0;x<w+4;x+=2){
+   const edge=Math.abs(x/w-.5)*2
+   const target=h*((wide?.75:.62)+j*.086-edge*(wide?.37:.25))+Math.sin(x/13+j*3)*6+Math.sin(x/6+j*8)*3
+   floor=x===0?target:floor+Math.max(-3,Math.min(3,target-floor+rand()*3-1.5))
+   const y=2*Math.floor(floor/2)
+   rect(color,x,y,2,h-y)
+   if(j>0&&rand()<.31){
+    const t=Math.floor((j+1)*(1+rand()*1.8)*(wide?1:.72))
+    rect(color,x,y-t*3,2,t*3+2)
+    for(let k=0;k<4;k++){
+     const a=1+Math.floor(t*(k+1)/7)
+     rect(color,x-a,y-t*3+k*t*.58,a*2+2,t*.65)
+    }
+   }
+  }
+ })
+ for(let i=0;i<34;i++){
+  let x=rand()*w,y=h*(.54+rand()*.42)
+  if(wide&&x>w*.2&&x<w*.8)continue
+  rect('#d0fc8170',x-1,y-1,3,3);rect('#f5ffaf',x,y,1,1)
+ }
+}
+const observer=new ResizeObserver(items=>items.forEach(item=>paint(item.target)))
+document.querySelectorAll('canvas').forEach(c=>observer.observe(c))</script></body></html>
